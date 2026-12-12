@@ -467,7 +467,7 @@ async def handle_teks(update, context):
         state = menunggu.get(uid, "")
         if state.startswith("nunggu_bukti_") and state != "nunggu_bukti_depo":
             tid = int(''.join(filter(str.isdigit, state)) or 0)
-            tugas = None
+            tugas = {"nama": "-", "user_id": uid, "bukti": "-", "id": tid}
             for t in tugas_list:
                 if t["id"] == tid:
                     tugas = t
