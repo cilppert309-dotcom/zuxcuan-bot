@@ -56,6 +56,10 @@ def cari_qr():
     if os.path.exists(p):
         return p
     return None
+    p = "/storage/emulated/0/Pictures/DANA/qris.jpg"
+    if os.path.exists(p):
+        return p
+    return None
 HARGA = {}
 HARGA["tiktok"] = []
 HARGA["tiktok"].append(("Like - Rp100", 100))
