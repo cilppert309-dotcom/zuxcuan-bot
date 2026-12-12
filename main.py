@@ -466,7 +466,7 @@ async def handle_teks(update, context):
     if update.message.photo:
         state = menunggu.get(uid, "")
         if state.startswith("nunggu_bukti_"):
-            tid = int(state.replace("nunggu_bukti_", ""))
+            tid = int(''.join(filter(str.isdigit, state)) or 0)
             tugas = None
             for t in tugas_list:
                 if t["id"] == tid:
