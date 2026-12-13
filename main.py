@@ -478,7 +478,7 @@ async def handle_teks(update, context):
             cb2 = "tolak_bukti_" + str(tid) + "_" + str(uid)
             b.append([InlineKeyboardButton("✅ ACC", callback_data=cb1)])
             b.append([InlineKeyboardButton("❌ TOLAK", callback_data=cb2)])
-            cap = "📩 BUKTI\nUser: " + str(uid) + "\nTugas: " + tugas["nama"]
+            cap = "📩 BUKTI\nUser: " + str(uid) + "\nTugas: " + (tugas or {"nama": "-"})["nama"]
             await context.bot.send_photo(ADMIN_ID, foto, caption=cap, reply_markup=InlineKeyboardMarkup(b))
             await update.message.reply_text("✅ Bukti terkirim! Menunggu ACC.", reply_markup=keyboard_utama())
             return
